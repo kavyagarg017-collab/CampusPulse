@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Campus Analytics Dashboard</h2>
+<p>Welcome to CampusPulse!</p>
+
+<div class="row g-3 mt-3">
+
+    <div class="col-md-4">
+        <div class="panel">
+            <h5>Total Students</h5>
+            <h1>{{ total_students }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel">
+            <h5>Academic Analytics</h5>
+            <h3>Performance</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel">
+            <h5>Attendance</h5>
+            <h3>Monitoring</h3>
+        </div>
+    </div>
+
+</div>
+
+<a href="{% url 'student_add' %}" class="btn btn-primary mt-4">
+    + Add Student
+</a>
+
+<a href="{% url 'student_list' %}" class="btn btn-outline-primary mt-4">
+    View Students
+</a>
+
+{% endblock %}

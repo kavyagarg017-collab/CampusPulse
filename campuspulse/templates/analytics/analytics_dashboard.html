@@ -1,0 +1,342 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2>CampusPulse - Data Analytics</h2>
+<p>Academic Performance, Data Preprocessing and Attendance Analysis</p>
+
+<!-- ================================== -->
+<!-- 1. SUMMARY CARDS -->
+<!-- ================================== -->
+
+<div class="row g-3 mt-3">
+
+    <div class="col-md-3">
+        <div class="panel">
+            <h5>Total Students</h5>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel">
+            <h5>Average Marks</h5>
+            <h2>{{ average_marks }}%</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel">
+            <h5>Highest Average</h5>
+            <h2>{{ highest_marks }}%</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="panel">
+            <h5>Attendance</h5>
+            <h2>{{ average_attendance }}%</h2>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================================== -->
+<!-- 2. SUBJECT-WISE AVERAGE -->
+<!-- ================================== -->
+
+<div class="panel mt-4">
+    <h4>Subject-wise Average Marks</h4>
+
+    {% for subject, average in subject_average.items %}
+        <p>{{ subject }}:
+            <strong>{{ average }}</strong>
+        </p>
+    {% empty %}
+        <p>No academic records available.</p>
+    {% endfor %}
+</div>
+
+
+<!-- ================================== -->
+<!-- 3. ACADEMIC GRAPHS -->
+<!-- ================================== -->
+
+{% if has_records %}
+
+<div class="panel mt-4">
+    <h4>1. Student Performance Graph</h4>
+    <img src="{% static 'css/performance.png' %}"
+         class="img-fluid" alt="Performance">
+</div>
+
+<div class="panel mt-4">
+    <h4>2. Subject Comparison</h4>
+    <img src="{% static 'css/subjects.png' %}"
+         class="img-fluid" alt="Subject comparison">
+</div>
+
+<div class="panel mt-4">
+    <h4>3. Marks Distribution</h4>
+    <img src="{% static 'css/distribution.png' %}"
+         class="img-fluid" alt="Marks distribution">
+</div>
+
+<div class="panel mt-4">
+    <h4>4. Subject Correlation Heatmap</h4>
+    <img src="{% static 'css/heatmap.png' %}"
+         class="img-fluid" alt="Correlation heatmap">
+</div>
+
+{% else %}
+
+<div class="panel mt-4">
+    <p>No academic records available for graphs.</p>
+</div>
+
+{% endif %}
+
+
+<!-- ================================== -->
+<!-- 4. ATTENDANCE GRAPH -->
+<!-- ================================== -->
+
+{% if has_attendance %}
+
+<div class="panel mt-4">
+    <h4>5. Attendance Analysis</h4>
+    <img src="{% static 'css/attendance.png' %}"
+         class="img-fluid" alt="Attendance analysis">
+</div>
+
+{% endif %}
+
+
+<!-- ================================== -->
+<!-- 5. NUMPY ANALYSIS -->
+<!-- ================================== -->
+
+<div class="panel mt-4">
+    <h4>Statistical Analysis (NumPy)</h4>
+
+    <p>Average Marks:
+        <strong>{{ average_marks }}</strong>
+    </p>
+
+    <p>Highest Average:
+        <strong>{{ highest_marks }}</strong>
+    </p>
+
+    <p>Lowest Average:
+        <strong>{{ lowest_marks }}</strong>
+    </p>
+
+    <p>Standard Deviation:
+        <strong>{{ std_deviation }}</strong>
+    </p>
+
+    <p>Median Marks:
+        <strong>{{ median_marks }}</strong>
+    </p>
+
+    <p>Total Marks:
+        <strong>{{ total_marks }}</strong>
+    </p>
+
+    <p>Matrix Determinant:
+        <strong>{{ matrix_determinant }}</strong>
+    </p>
+
+    <p>Random Numbers:
+        <strong>{{ random_numbers|join:", " }}</strong>
+    </p>
+</div>
+
+
+<!-- ================================== -->
+<!-- 6. PANDAS ANALYSIS -->
+<!-- ================================== -->
+
+<div class="panel mt-4">
+    <h4>Data Analysis (Pandas)</h4>
+
+    <p>Student records are processed using Pandas DataFrames.</p>
+
+    <p>Duplicate records and missing values are handled during data cleaning.</p>
+
+    <p>Student performance is analysed and high performers are identified.</p>
+
+    <p>Subject-wise averages and descriptive statistics are calculated.</p>
+</div>
+
+
+<!-- Department Analysis -->
+
+<div class="panel mt-4">
+    <h4>Department-wise Performance</h4>
+
+    {% for department, average in department_analysis.items %}
+        <p>
+            {{ department }}:
+            <strong>{{ average }}%</strong>
+        </p>
+    {% empty %}
+        <p>No department data available.</p>
+    {% endfor %}
+</div>
+
+
+<!-- High Performers -->
+
+<div class="panel mt-4">
+    <h4>High Performing Students (75% and Above)</h4>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Department</th>
+                    <th>Average Marks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in high_performers %}
+                <tr>
+                    <td>{{ student.Student }}</td>
+                    <td>{{ student.Department }}</td>
+                    <td>{{ student.Average }}%</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No high performers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+<!-- ================================== -->
+<!-- 7. DATA PREPROCESSING -->
+<!-- ================================== -->
+
+<div class="panel mt-4">
+    <h4>Data Preprocessing Analysis (Pandas)</h4>
+
+    <p>
+        <strong>1. Missing Values Detected:</strong>
+        {{ preprocessing_summary.missing_values }}
+    </p>
+
+    <p>
+        <strong>2. Duplicate Records Removed:</strong>
+        {{ preprocessing_summary.duplicates_removed }}
+    </p>
+
+    <p>
+        <strong>3. Invalid Marks Detected:</strong>
+        {{ preprocessing_summary.invalid_marks }}
+    </p>
+
+    <p>
+        <strong>4. Outliers Detected using IQR:</strong>
+        {{ preprocessing_summary.outliers_detected }}
+    </p>
+
+    <p>
+        <strong>5. Records Before Cleaning:</strong>
+        {{ preprocessing_summary.records_before }}
+    </p>
+
+    <p>
+        <strong>6. Records After Cleaning:</strong>
+        {{ preprocessing_summary.records_after }}
+    </p>
+
+    <hr>
+
+    <h5>Preprocessing Techniques Used</h5>
+
+    <ul>
+        <li>Missing value detection and handling</li>
+        <li>Duplicate record removal</li>
+        <li>Data type conversion</li>
+        <li>Invalid marks validation</li>
+        <li>Outlier detection using IQR method</li>
+        <li>Min-Max normalization</li>
+        <li>Average marks calculation and transformation</li>
+    </ul>
+</div>
+
+
+<!-- ================================== -->
+<!-- 8. CLEANED DATASET -->
+<!-- ================================== -->
+
+<div class="panel mt-4">
+    <h4>Cleaned Student Dataset</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Maths</th>
+                    <th>Python</th>
+                    <th>Statistics</th>
+                    <th>Assignment</th>
+                    <th>Average</th>
+                    <th>Normalized Average</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in cleaned_data %}
+
+                <tr>
+                    <td>{{ student.Student }}</td>
+                    <td>{{ student.Maths }}</td>
+                    <td>{{ student.Python }}</td>
+                    <td>{{ student.Statistics }}</td>
+                    <td>{{ student.Assignment }}</td>
+                    <td>{{ student.Average }}</td>
+                    <td>{{ student.Normalized_Average }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">No cleaned data available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+
+<!-- ================================== -->
+<!-- 9. NAVIGATION -->
+<!-- ================================== -->
+
+<a href="{% url 'dashboard' %}"
+   class="btn btn-secondary mt-3 mb-4">
+    Back to Dashboard
+</a>
+
+{% endblock %}

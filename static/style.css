@@ -1,0 +1,29 @@
+
+body {
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    min-height: 65px;
+}
+
+.panel, .login-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.panel h1 {
+    color: #2563eb;
+}
+
+.login-box {
+    max-width: 420px;
+    margin: 80px auto;
+}
+
+.login-box input {
+    padding: 10px;
+}

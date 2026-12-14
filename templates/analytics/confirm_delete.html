@@ -1,0 +1,21 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="panel">
+    <h3>Delete Student?</h3>
+
+    <p>Are you sure you want to delete {{ student.name }}?</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button class="btn btn-danger">Confirm Delete</button>
+
+        <a href="{% url 'student_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}
